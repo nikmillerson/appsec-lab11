@@ -1,0 +1,53 @@
+services:
+  server:
+    build: ./server
+    init: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    read_only: true
+    pids_limit: 100
+    mem_limit: 256m
+    cpus: 0.5
+    ports:
+      - "127.0.0.1:18050:8000"
+    networks:
+      - app_net
+    command: python app.py
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen(
+          'http://127.0.0.1:8000/health',
+          timeout=2)
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    security_opt:
+      - no-new-privileges:true
+
+  client:
+    build: ./client
+    init: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    read_only: true
+    pids_limit: 100
+    mem_limit: 256m
+    cpus: 0.5
+    depends_on:
+      server:
+        condition: service_healthy
+    networks:
+      - app_net
+    command: python client.py
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  app_net:
+    driver: bridge

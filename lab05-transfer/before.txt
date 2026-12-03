@@ -1,0 +1,47 @@
+compose-файл: /home/melnikov/appsec-lab11/lab05-transfer/docker-compose.yml
+
+== client
+   uid процесса PID 1:  0
+   privileged:          false
+   capabilities:        00000000a80425fb (набор Docker по умолчанию, 14 capabilities)
+   no-new-privileges:   1
+   seccomp:             2
+   корень read-only:    false
+   tmpfs:               
+   pids-limit:          не задан
+   memory, байт:        не задан
+   сети:                lab05-transfer_app_net 
+   опубликовано:        нет
+   docker.sock:         не смонтирован
+   похоже на секрет:    GPG_KEY 
+
+== server
+   uid процесса PID 1:  0
+   privileged:          false
+   capabilities:        00000000a80425fb (набор Docker по умолчанию, 14 capabilities)
+   no-new-privileges:   1
+   seccomp:             2
+   корень read-only:    false
+   tmpfs:               
+   pids-limit:          не задан
+   memory, байт:        не задан
+   сети:                lab05-transfer_app_net 
+   опубликовано:        127.0.0.1:18050->8000/tcp 
+   docker.sock:         не смонтирован
+   похоже на секрет:    GPG_KEY 
+
+== находки
+   [открыта]   client user-root          0                      процесс PID 1 работает от root
+   [открыта]   client capabilities       00000000a80425fb       capabilities не сброшены: набор Docker по умолчанию, 14 capabilities
+   [открыта]   client rootfs-rw          false                  корневая файловая система доступна на запись
+   [открыта]   client pids-limit         -                      число процессов не ограничено
+   [открыта]   client memory             -                      память не ограничена
+   [открыта]   client env-secret         GPG_KEY                переменная окружения похожа на секрет
+   [открыта]   server user-root          0                      процесс PID 1 работает от root
+   [открыта]   server capabilities       00000000a80425fb       capabilities не сброшены: набор Docker по умолчанию, 14 capabilities
+   [открыта]   server rootfs-rw          false                  корневая файловая система доступна на запись
+   [открыта]   server pids-limit         -                      число процессов не ограничено
+   [открыта]   server memory             -                      память не ограничена
+   [открыта]   server env-secret         GPG_KEY                переменная окружения похожа на секрет
+
+итог: открыто 12, исключено 0, лишних исключений 0
