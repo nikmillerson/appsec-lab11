@@ -1,0 +1,52 @@
+compose-файл: compose.hardened.yml
+
+== api
+   uid процесса PID 1:  10001
+   privileged:          false
+   capabilities:        0000000000000000 (нет ни одной)
+   no-new-privileges:   1
+   seccomp:             2
+   корень read-only:    true
+   tmpfs:               /var/lib/api 
+   pids-limit:          100
+   memory, байт:        268435456
+   сети:                docker01_back docker01_front 
+   опубликовано:        нет
+   docker.sock:         не смонтирован
+   похоже на секрет:    GPG_KEY 
+
+== db
+   uid процесса PID 1:  70
+   privileged:          false
+   capabilities:        0000000000000000 (нет ни одной)
+   no-new-privileges:   1
+   seccomp:             2
+   корень read-only:    true
+   tmpfs:               /tmp /var/run/postgresql 
+   pids-limit:          100
+   memory, байт:        268435456
+   сети:                docker01_back 
+   опубликовано:        нет
+   docker.sock:         не смонтирован
+   похоже на секрет:    POSTGRES_PASSWORD_FILE 
+
+== web
+   uid процесса PID 1:  101
+   privileged:          false
+   capabilities:        0000000000000000 (нет ни одной)
+   no-new-privileges:   1
+   seccomp:             2
+   корень read-only:    true
+   tmpfs:               /tmp 
+   pids-limit:          100
+   memory, байт:        268435456
+   сети:                docker01_edge docker01_front 
+   опубликовано:        127.0.0.1:8090->8080/tcp 
+   docker.sock:         не смонтирован
+   похоже на секрет:     
+
+== находки
+   [исключена] api  env-secret         GPG_KEY                причина: Ложное срабатывание: переменная образа Python содержит отпечаток публичного GPG-ключа, а не закрытый ключ
+   [исключена] db   env-secret         POSTGRES_PASSWORD_FILE причина: Ложное срабатывание: значение переменной содержит путь к файлу секрета, а не сам пароль
+
+итог: открыто 0, исключено 2, лишних исключений 0
