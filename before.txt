@@ -1,0 +1,79 @@
+compose-файл: compose.insecure.yml
+
+== api
+   uid процесса PID 1:  0
+   privileged:          true
+   capabilities:        000001ffffffffff (все, контейнер привилегированный)
+   no-new-privileges:   0
+   seccomp:             0
+   корень read-only:    false
+   tmpfs:               
+   pids-limit:          не задан
+   memory, байт:        не задан
+   сети:                docker01_default 
+   опубликовано:        0.0.0.0:5050->5050/tcp :::5050->5050/tcp 
+   docker.sock:         смонтирован, контейнеру видно контейнеров хоста: 32
+   похоже на секрет:    DB_PASSWORD GPG_KEY 
+
+== db
+   uid процесса PID 1:  70
+   privileged:          false
+   capabilities:        00000000a80425fb (набор Docker по умолчанию, 14 capabilities)
+   no-new-privileges:   0
+   seccomp:             2
+   корень read-only:    false
+   tmpfs:               
+   pids-limit:          не задан
+   memory, байт:        не задан
+   сети:                docker01_default 
+   опубликовано:        0.0.0.0:5434->5432/tcp :::5434->5432/tcp 
+   docker.sock:         не смонтирован
+   похоже на секрет:    POSTGRES_PASSWORD 
+
+== web
+   uid процесса PID 1:  0
+   privileged:          false
+   capabilities:        00000000a80425fb (набор Docker по умолчанию, 14 capabilities)
+   no-new-privileges:   0
+   seccomp:             2
+   корень read-only:    false
+   tmpfs:               
+   pids-limit:          не задан
+   memory, байт:        не задан
+   сети:                docker01_default 
+   опубликовано:        0.0.0.0:8090->80/tcp :::8090->80/tcp 
+   docker.sock:         не смонтирован
+   похоже на секрет:     
+
+== находки
+   [открыта]   api  user-root          0                      процесс PID 1 работает от root
+   [открыта]   api  privileged         true                   контейнер привилегированный
+   [открыта]   api  capabilities       000001ffffffffff       capabilities не сброшены: все, контейнер привилегированный
+   [открыта]   api  no-new-privileges  0                      повышение привилегий через setuid не запрещено
+   [открыта]   api  seccomp            0                      фильтр системных вызовов выключен
+   [открыта]   api  rootfs-rw          false                  корневая файловая система доступна на запись
+   [открыта]   api  pids-limit         -                      число процессов не ограничено
+   [открыта]   api  memory             -                      память не ограничена
+   [открыта]   api  published-all      0.0.0.0:5050->5050/tcp порт слушает на всех интерфейсах хоста
+   [открыта]   api  published-all      :::5050->5050/tcp      порт слушает на всех интерфейсах хоста
+   [открыта]   api  docker-sock        mounted                в контейнер проброшен сокет Docker: это управление всем хостом
+   [открыта]   api  env-secret         DB_PASSWORD            переменная окружения похожа на секрет
+   [открыта]   api  env-secret         GPG_KEY                переменная окружения похожа на секрет
+   [открыта]   db   capabilities       00000000a80425fb       capabilities не сброшены: набор Docker по умолчанию, 14 capabilities
+   [открыта]   db   no-new-privileges  0                      повышение привилегий через setuid не запрещено
+   [открыта]   db   rootfs-rw          false                  корневая файловая система доступна на запись
+   [открыта]   db   pids-limit         -                      число процессов не ограничено
+   [открыта]   db   memory             -                      память не ограничена
+   [открыта]   db   published-all      0.0.0.0:5434->5432/tcp порт слушает на всех интерфейсах хоста
+   [открыта]   db   published-all      :::5434->5432/tcp      порт слушает на всех интерфейсах хоста
+   [открыта]   db   env-secret         POSTGRES_PASSWORD      переменная окружения похожа на секрет
+   [открыта]   web  user-root          0                      процесс PID 1 работает от root
+   [открыта]   web  capabilities       00000000a80425fb       capabilities не сброшены: набор Docker по умолчанию, 14 capabilities
+   [открыта]   web  no-new-privileges  0                      повышение привилегий через setuid не запрещено
+   [открыта]   web  rootfs-rw          false                  корневая файловая система доступна на запись
+   [открыта]   web  pids-limit         -                      число процессов не ограничено
+   [открыта]   web  memory             -                      память не ограничена
+   [открыта]   web  published-all      0.0.0.0:8090->80/tcp   порт слушает на всех интерфейсах хоста
+   [открыта]   web  published-all      :::8090->80/tcp        порт слушает на всех интерфейсах хоста
+
+итог: открыто 29, исключено 0, лишних исключений 0

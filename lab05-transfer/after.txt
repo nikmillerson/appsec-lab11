@@ -1,0 +1,37 @@
+compose-файл: /home/melnikov/appsec-lab11/lab05-transfer/docker-compose.yml
+
+== client
+   uid процесса PID 1:  10001
+   privileged:          false
+   capabilities:        0000000000000000 (нет ни одной)
+   no-new-privileges:   1
+   seccomp:             2
+   корень read-only:    true
+   tmpfs:               
+   pids-limit:          100
+   memory, байт:        268435456
+   сети:                lab05-transfer_app_net 
+   опубликовано:        нет
+   docker.sock:         не смонтирован
+   похоже на секрет:    GPG_KEY 
+
+== server
+   uid процесса PID 1:  10001
+   privileged:          false
+   capabilities:        0000000000000000 (нет ни одной)
+   no-new-privileges:   1
+   seccomp:             2
+   корень read-only:    true
+   tmpfs:               
+   pids-limit:          100
+   memory, байт:        268435456
+   сети:                lab05-transfer_app_net 
+   опубликовано:        127.0.0.1:18050->8000/tcp 
+   docker.sock:         не смонтирован
+   похоже на секрет:    GPG_KEY 
+
+== находки
+   [исключена] client env-secret         GPG_KEY                причина: Значение совпадает с публичным отпечатком ключа подписи Python 3.11, а не с закрытым ключом.
+   [исключена] server env-secret         GPG_KEY                причина: Значение совпадает с публичным отпечатком ключа подписи Python 3.11, а не с закрытым ключом.
+
+итог: открыто 0, исключено 2, лишних исключений 0
